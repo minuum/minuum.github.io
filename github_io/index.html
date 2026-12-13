@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minwoo Lee — Robotics &amp; Embodied AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #f4f6f9;
+      --text: #14171a;
+      --muted: #525a65;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e4e8ee;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Source Serif 4", Georgia, serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --surface: #161b22;
+        --text: #e6edf3;
+        --muted: #939da8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.12);
+        --border: #262c36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 52px 24px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 15.5px/1.68 var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 840px; margin: 0 auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .affiliation {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 180ms ease-out, background-color 180ms ease-out, transform 180ms ease-out;
+    }
+    .links a:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .links a:active { transform: scale(0.98); }
+
+    .bio {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--text);
+    }
+    .avatar {
+      width: 136px;
+      height: 136px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      flex-shrink: 0;
+    }
+
+    section { margin-top: 38px; }
+    h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub, .proj {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 22px;
+      margin-bottom: 26px;
+      align-items: start;
+    }
+    .media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 12px;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 16.5px;
+      line-height: 1.38;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+    .desc {
+      font-size: 15px;
+      margin: 0 0 10px;
+      max-width: 65ch;
+    }
+    .pill-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-links a {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      transition: background-color 180ms ease-out, border-color 180ms ease-out;
+    }
+    .pill-links a:hover {
+      text-decoration: none;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+      max-width: 72ch;
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 32px 18px 64px; }
+      header { flex-direction: column-reverse; gap: 18px; }
+      h1 { font-size: 27px; }
+      .pub, .proj { grid-template-columns: 1fr; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Minwoo Lee (이민우)</h1>
+      <div class="affiliation">
+        B.S. Candidate in Artificial Intelligence, Kangnam University (Expected Feb. 2027) · GPA 4.27 / 4.5
+      </div>
+      <div class="links">
+        <a href="mailto:minwool0357@gmail.com">Email</a>
+        <a href="CV_MinwooLee.pdf">CV (PDF)</a>
+        <a href="https://github.com/minuum">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=vXjVaH4AAAAJ">Google Scholar</a>
+        <a href="https://minuum.github.io/EdgeGroundVLA/">EdgeGround-VLA</a>
+      </div>
+      <p class="bio">
+        I am an undergraduate researcher working on Vision-Language-Action (VLA) models and real-world mobile robot control.
+        My work focuses on deploying lightweight grounding-to-action policies on embedded hardware (Jetson Orin NX + ROS2)
+        and diagnosing why policies that look accurate offline fail during closed-loop execution, such as background sensitivity
+        and stopping-timing errors near the goal.
+      </p>
+    </div>
+    <img class="avatar" src="assets/profile.jpg" alt="Minwoo Lee" />
+  </header>
+
+  <section>
+    <h2>Publications</h2>
+    <div class="pub">
+      <!-- TODO: Replace with real robot navigation GIF/MP4 thumbnail -->
+      <div class="media-slot">Real-Robot Demo GIF/MP4<br />(Serbot 2 + Jetson Orin NX)</div>
+      <div>
+        <div class="title">EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots</div>
+        <div class="meta"><strong>Min-Woo Lee</strong>, In-Yeop Choi · <em>Journal of The Korea Society of Computer and Information (JKSCI)</em>, Vol. 31, No. 11, pp. 151–165, Nov. 2026 (KCI)</div>
+        <p class="desc">
+          Fused frozen OWLv2 and Kosmos-2 grounding encoders with a 0.866M-parameter 3-DoF action head (1.128M trained / 459M total)
+          for fully on-device mobile robot navigation on Jetson Orin NX (fp32, 10 Hz ROS2 ZOH). Achieved 95.0% goal-reaching
+          success across 100 seen-start trials and 92.0% across 300 real-robot trials.
+        </p>
+        <div class="pill-links">
+          <a href="https://minuum.github.io/EdgeGroundVLA/">Project Page</a>
+          <a href="https://doi.org/10.9708/jksci.2026.31.11.151">DOI</a>
+          <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003405866">KCI Paper</a>
+          <!-- TODO: Add GitHub repo link if public -->
+          <a href="https://github.com/minuum">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="media-slot">Paper Figure<br />(optional)</div>
+      <div>
+        <div class="title">Designing Conversational AI Services Using RAG-Based Loneliness Analysis for Koreans</div>
+        <div class="meta">Seungwoo Woo, <strong>Minwoo Lee</strong>, Seongmin Bae, Chaebean Song, Jihoon Seo · <em>JCCT</em>, Vol. 10, No. 6, Nov. 2024 · IPACT 2024 Outstanding Paper Award</div>
+        <p class="desc">
+          Built a Korean conversational AI service using GPT-4o and RAG with KGLS loneliness assessment, evaluated with 10 elderly participants.
+        </p>
+        <div class="pill-links">
+          <a href="https://doi.org/10.17703/JCCT.2024.10.6.625">DOI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ongoing Research &amp; Engineering</h2>
+    <div class="proj">
+      <!-- TODO: Replace with failure-case / background-swap comparison video or GIF -->
+      <div class="media-slot">Failure &amp; Ablation Clip<br />(Background Swap / Terminal Stop)</div>
+      <div>
+        <div class="title">Failure Analysis of Small-Data VLAs: Background Sensitivity &amp; Terminal Control</div>
+        <div class="meta">Undergraduate Follow-up · 2026</div>
+        <p class="desc">
+          While testing a Florence-2 + Flow-Matching follow-up on physical hardware and small LIBERO / Habitat pilots,
+          I observed two recurring failure modes: actions flipping when only non-target background pixels change,
+          and stopping-distance overshoot near the goal due to 2D bounding-box scale bias and inference latency.
+          Currently studying reinforcement learning (UC Berkeley CS285) and 3D spatial representations to address these bottlenecks.
+        </p>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="media-slot">Hardware Setup Photo<br />(Serbot 2 + Jetson)</div>
+      <div>
+        <div class="title">Serbot 2 + Jetson Orin NX ROS2 Control Stack</div>
+        <div class="meta">Hardware &amp; Embedded Systems · 2025 – 2026</div>
+        <p class="desc">
+          Configured Ubuntu/ROS2 driver nodes on a 3-axis omnidirectional mobile robot (Serbot 2) and built a 10 Hz
+          zero-order hold control loop to maintain smooth locomotion under on-board VLM inference latency.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education &amp; Coursework</h2>
+    <ul class="clean">
+      <li><strong>Kangnam University</strong> — B.S. in Artificial Intelligence (Expected Feb. 2027), GPA 4.27 / 4.5</li>
+      <li><strong>Core Coursework:</strong> AI Mathematics (A+), Engineering Mathematics (A), Applied Statistics (A), Reinforcement Learning (A+), Deep Learning I (A+), AI Algorithm (A+), Natural Language Processing I (A+), Operating Systems (A+), AIoT Software (A+)</li>
+      <li><strong>Self-Study:</strong> UC Berkeley CS285 Deep Reinforcement Learning (started Oct. 2026)</li>
+    </ul>
+  </section>
+
+  <footer>
+    Last updated: Dec. 2026 · Contact: minwool0357@gmail.com
+  </footer>
+</main>
+</body>
+</html>
