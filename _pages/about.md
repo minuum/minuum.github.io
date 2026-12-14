@@ -17,7 +17,7 @@ selected_papers: true
 social: true
 
 announcements:
-  enabled: false
+  enabled: true
   scrollable: true
   limit: 5
 
@@ -211,6 +211,26 @@ End-to-end Florence-2 Decoder LoRA with differentiable `<loc_0~999>` Softmax spa
     <ul>
       <li><strong>Zero-Shot Chair:</strong> FPE 63 cm (side) / 64 cm (front).</li>
       <li><strong>Seen Basket:</strong> FPE 26–29 cm without separate string-parsing bottlenecks.</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## Collaborative Project · LI-BOT (2026-2 Capstone Grand Prize)
+
+<div style="display:grid;grid-template-columns:minmax(260px,1fr) 1.1fr;gap:18px;align-items:center;margin:14px 0 24px;">
+  <div style="border:1px solid var(--global-divider-color);border-radius:10px;overflow:hidden;background:#fff;">
+    <img src="/assets/img/libot_policy_arch.png" alt="LI-BOT pi0.5 Policy Perception and Flow-Matching Architecture" style="width:100%;height:auto;display:block;" />
+  </div>
+  <div>
+    <h4 style="margin:0 0 6px;font-weight:700;">Cross-Modal π0.5 Robot Policy for Book Shelving</h4>
+    <p style="font-size:0.86rem;color:var(--global-text-color-light);margin:0 0 8px;">
+      <strong>Team LI-BOT</strong> (Led by Yu-Bin Ha · Advisor: Prof. In-Yeop Choi) · 2026-2 Kangnam University Capstone Design Competition <strong>Grand Prize (대상)</strong>
+    </p>
+    <ul style="font-size:0.84rem;line-height:1.55;padding-left:18px;margin:0;">
+      <li><strong>My Role (Team Member, 25%):</strong> Participated in model architecture discussion, xArm6/Jetson AGX Orin connection, and ROS 2 node synchronization.</li>
+      <li><strong>System Overview:</strong> Combines an HTTP/JSON scene-parsing server with a π0.5 Flow-Matching policy (<code>SigLIP LoRA + frozen PaliGemma</code>, 13.0M / ~3.3B params) on 6-DoF <code>xArm6</code>.</li>
     </ul>
   </div>
 </div>

@@ -24,6 +24,16 @@ cv:
           - "Self-Study: UC Berkeley CS285 Deep Reinforcement Learning (started Oct. 2026)."
 
     Research Experience:
+      - company: "Kangnam University — Team LI-BOT (Advisor: Prof. In-Yeop Choi)"
+        position: "Team Member (Led by Yu-Bin Ha; 25% contribution)"
+        location: Yongin, South Korea
+        start_date: 2026-09
+        end_date: 2026-12
+        summary: Participated in a team capstone project on cross-modal book-shelving manipulation (xArm6 + Jetson AGX Orin + ROS 2), led by team leader Yu-Bin Ha.
+        highlights:
+          - "Contributed to model architecture design, robot connection, and synchronization across camera and ROS 2 control nodes."
+          - "Team awarded 2026-2 Kangnam University Capstone Design Competition Grand Prize (대상)."
+
       - company: Kangnam University — Undergraduate Research
         position: First Author & Lead Developer (EdgeGround-VLA / Follow-up VLA)
         location: Yongin, South Korea
@@ -56,6 +66,8 @@ cv:
         doi: 10.17703/JCCT.2024.10.6.625
 
     Honors & Awards:
+      - name: "2026-2 Kangnam University Capstone Design Competition — Grand Prize (대상), Team LI-BOT"
+        date: 2026
       - name: "2026-1 Kangnam University Capstone Design Competition — Silver Prize"
         date: 2026
       - name: "IPACT 2024 Outstanding Paper Award"
