@@ -23,7 +23,7 @@ cv:
           - "Core Coursework: AI Mathematics (A+), Engineering Mathematics (A), Applied Statistics (A), Reinforcement Learning (A+), Deep Learning I (A+), AI Algorithm (A+), Natural Language Processing I (A+), Operating Systems (A+), AIoT Software (A+)."
           - "Self-Study: UC Berkeley CS285 Deep Reinforcement Learning (started Oct. 2026)."
 
-    Research Experience:
+    Experience:
       - company: "Kangnam University — Team LI-BOT (Advisor: Prof. In-Yeop Choi)"
         position: "Team Member (Led by Yu-Bin Ha; 25% contribution)"
         location: Yongin, South Korea
@@ -47,33 +47,39 @@ cv:
 
     Publications:
       - title: "EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots"
-        authors:
-          - Min-Woo Lee
-          - In-Yeop Choi
-        journal: "Journal of The Korea Society of Computer and Information (JKSCI), Vol. 31, No. 11, pp. 151–165"
-        date: 2026-11
-        doi: 10.9708/jksci.2026.31.11.151
+        publisher: "Journal of The Korea Society of Computer and Information (JKSCI), Vol. 31, No. 11, pp. 151–165"
+        releaseDate: 2026-11
+        url: https://doi.org/10.9708/jksci.2026.31.11.151
+        summary: "Min-Woo Lee (1st Author), In-Yeop Choi — On-device VLA navigation on Jetson Orin NX + Serbot 2."
 
       - title: "Designing Conversational AI Services Using RAG-Based Loneliness Analysis for Koreans"
-        authors:
-          - Seungwoo Woo
-          - Minwoo Lee
-          - Seongmin Bae
-          - Chaebean Song
-          - Jihoon Seo
-        journal: "The Journal of the Convergence on Culture Technology (JCCT), Vol. 10, No. 6"
+        publisher: "The Journal of the Convergence on Culture Technology (JCCT), Vol. 10, No. 6"
+        releaseDate: 2024-11
+        url: https://doi.org/10.17703/JCCT.2024.10.6.625
+        summary: "Seungwoo Woo, Minwoo Lee, Seongmin Bae, Chaebean Song, Jihoon Seo — IPACT 2024 Outstanding Paper Award."
+
+    Awards:
+      - title: "2026-2 Kangnam University Capstone Design Competition — Grand Prize (대상)"
+        date: 2026-12
+        awarder: Kangnam University
+        summary: "Team LI-BOT (Cross-modal π0.5 Robot Policy for Book Shelving; led by Yu-Bin Ha)."
+
+      - title: "2026-1 Kangnam University Capstone Design Competition — Silver Prize (은상)"
+        date: 2026-06
+        awarder: Kangnam University
+        summary: "EdgeGround-VLA on-device mobile robot navigation."
+
+      - title: "2025 Kangnam University Hackathon 'Kangnengthon' — Grand Prize (Dean of College of Engineering Award)"
+        date: 2025-01
+        awarder: Kangnam University & GDGoC
+        summary: "CampusConnect-AI (LangGraph multi-agent workflow)."
+
+      - title: "IPACT 2024 Outstanding Paper Award"
         date: 2024-11
-        doi: 10.17703/JCCT.2024.10.6.625
+        awarder: International Conference on IPACT
+        summary: "Designing Conversational AI Services Using RAG-Based Loneliness Analysis for Koreans."
 
-    Honors & Awards:
-      - name: "2026-2 Kangnam University Capstone Design Competition — Grand Prize (대상), Team LI-BOT"
-        date: 2026
-      - name: "2026-1 Kangnam University Capstone Design Competition — Silver Prize"
-        date: 2026
-      - name: "IPACT 2024 Outstanding Paper Award"
-        date: 2024
-
-    Technical Skills:
+    Skills:
       - label: Robotics & Embedded
         details: ROS2, Jetson Orin NX, Serbot 2 (3-axis omnidirectional), Ubuntu Linux
       - label: Deep Learning & VLA
