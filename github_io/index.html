@@ -151,6 +151,26 @@
     }
     .vcard .vcap strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
     .vcard .vcap span { color: var(--muted); font-size: 12.5px; }
+    .vcard.vnote {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .vcard.vnote .vtag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .vcard.vnote h3 { margin: 0; font-size: 14.5px; line-height: 1.35; }
+    .vcard.vnote p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .vcard.vnote ul { margin: 2px 0 0 16px; padding: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
     .media-slot, video.media-el, img.media-el {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -256,67 +276,81 @@
 
   <section>
     <h2>Real-Robot Demonstrations (Serbot 2 + Jetson Orin NX)</h2>
-    <p style="font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px;">Overhead</p>
     <div class="vgrid">
       <div class="vcard">
-        <video src="assets/demo_basket_eg1.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="1" src="assets/demo_basket_eg1.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Basket Goal (Overhead) · EdgeGround-VLA (JKSCI 2026)</strong>
-          <span>On-device OWLv2 + Kosmos-2 · FPE 37 cm (2.0× speed)</span>
+          <strong>Stage 1 · EdgeGround-VLA (Basket, Overhead)</strong>
+          <span>Frozen OWLv2 + Kosmos-2 · reaches basket at FPE 37 cm · 2.0× playback</span>
         </div>
       </div>
       <div class="vcard">
-        <video src="assets/demo_basket_ag28.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="2" src="assets/demo_basket_eg1_side.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Basket Goal (Overhead) · Follow-up Policy</strong>
-          <span>Florence-2 + Flow-Matching · FPE 16 cm (2.0× speed)</span>
+          <strong>Stage 1 · EdgeGround-VLA (Basket, Side)</strong>
+          <span>90° side view of the same policy · reaches basket at FPE 41 cm · 2.0× playback</span>
         </div>
       </div>
-      <div class="vcard">
-        <video src="assets/demo_chair_fail.mp4" autoplay loop muted playsinline></video>
-        <div class="vcap">
-          <strong>Unseen Chair (Overhead) · EGVLA-1 Failure</strong>
-          <span>Grounding miss (gnd = 0%) · baseline failure case (2.0× speed)</span>
-        </div>
-      </div>
-      <div class="vcard">
-        <video src="assets/demo_chair_ok.mp4" autoplay loop muted playsinline></video>
-        <div class="vcap">
-          <strong>Unseen Chair (Overhead) · Follow-up Zero-Shot</strong>
-          <span>Grounding recovered · FPE 51 cm (2.0× speed)</span>
-        </div>
-      </div>
-    </div>
 
-    <p style="font-size:12.5px;font-weight:600;color:var(--muted);margin:18px 0 8px;">Side</p>
-    <div class="vgrid">
       <div class="vcard">
-        <video src="assets/demo_basket_eg1_side.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="3" src="assets/demo_chair_fail.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Basket Goal (Side) · EdgeGround-VLA (JKSCI 2026)</strong>
-          <span>2.0× speed</span>
+          <strong>Stage 1 · EdgeGround-VLA Failure (Unseen Chair, Overhead)</strong>
+          <span>Fixed &lsquo;gray basket&rsquo; prompt fails when only unseen chair is present (gnd = 0%) · 2.0× playback</span>
+        </div>
+      </div>
+      <div class="vcard vnote">
+        <span class="vtag">Stage 1 · Model Notes</span>
+        <h3>EdgeGround-VLA (JKSCI 2026)</h3>
+        <p>Fuses frozen OWLv2 and Kosmos-2 grounding encoders into a lightweight 3-DoF action head (1.128M / 459M params) running on-device at 10 Hz ROS2 ZOH.</p>
+        <ul>
+          <li><strong>Result:</strong> 95.0% (95/100) seen-start and 92.0% (276/300) across 300 JKSCI trials; 12/14 basket demo FPE 37–41 cm.</li>
+          <li><strong>Limitation:</strong> Limited to the fixed <code>&quot;gray basket&quot;</code> prompt; fails when the target is absent or replaced by unseen objects (<code>gnd = 0%</code>).</li>
+        </ul>
+      </div>
+
+      <div class="vcard">
+        <video data-vid="4" src="assets/demo_basket_ag28.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Stage 2 · EGVLA-2 AG28 (Basket, Overhead)</strong>
+          <span>Florence-2 + Flow-Matching (C_pi0_adaln) · reduces stopping error to FPE 16 cm · 2.0× playback</span>
         </div>
       </div>
       <div class="vcard">
-        <video src="assets/demo_basket_ag28_side.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="5" src="assets/demo_basket_ag28_side.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Basket Goal (Side) · Follow-up Policy</strong>
-          <span>2.0× speed</span>
+          <strong>Stage 2 · EGVLA-2 AG28 (Basket, Side)</strong>
+          <span>90° side view · tighter stopping gap near goal (FPE 18 cm) · 2.0× playback</span>
+        </div>
+      </div>
+
+      <div class="vcard">
+        <video data-vid="6" src="assets/demo_chair_ok.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Stage 2 · EGVLA-2 Zero-Shot (Unseen Chair, Overhead)</strong>
+          <span>Open-vocabulary Florence-2 grounding on unseen chair · FPE 51 cm · 2.0× playback</span>
         </div>
       </div>
       <div class="vcard">
-        <video src="assets/demo_chair_e2e_side.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="7" src="assets/demo_chair_ag28_side.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Unseen Chair (Side) · E2E Baseline</strong>
-          <span>2.0× speed</span>
+          <strong>Stage 2 · EGVLA-2 Zero-Shot (Unseen Chair, Side)</strong>
+          <span>90° side view · stable approach and collision-free stop (FPE 55 cm) · 2.0× playback</span>
         </div>
       </div>
+
       <div class="vcard">
-        <video src="assets/demo_chair_ag28_side.mp4" autoplay loop muted playsinline></video>
+        <video data-vid="8" src="assets/demo_chair_e2e_side.mp4" autoplay loop muted playsinline></video>
         <div class="vcap">
-          <strong>Unseen Chair (Side) · Follow-up Zero-Shot</strong>
-          <span>2.0× speed</span>
+          <strong>Stage 3 · EGVLA-3 Soft-Loc E2E (Unseen Chair, Side)</strong>
+          <span>Florence-2 Decoder LoRA + differentiable Soft-Loc (&lt;loc&gt;) + Flow-Matching · FPE 63 cm · 2.0× playback</span>
         </div>
+      </div>
+      <div class="vcard vnote">
+        <span class="vtag">Stage 2 → Stage 3 · Model Notes</span>
+        <h3>Modular AG28 vs. Differentiable Soft-Loc E2E</h3>
+        <p><strong>Stage 2 (AG28):</strong> Single Florence-2 grounder (<code>beam1_fp16</code>) + PiZero Flow-Matching (<code>C_pi0_adaln</code>) + MOD-DR-Safe deceleration (<code>stop_area &ge; 0.28</code>) — basket FPE 16–18 cm, unseen chair FPE 51–55 cm.</p>
+        <p><strong>Stage 3 (EGVLA-3 Soft-Loc E2E):</strong> Florence-2 Decoder LoRA + differentiable <code>&lt;loc_0~999&gt;</code> Softmax spatial expectation + Flow-Matching (<code>softloc_fp16</code>) — zero-shot chair FPE 63 cm side (64 cm front) and basket FPE 26–29 cm without discrete string parsing.</p>
       </div>
     </div>
   </section>
