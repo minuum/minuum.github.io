@@ -125,11 +125,17 @@
       margin-bottom: 26px;
       align-items: start;
     }
-    .media-slot {
+    .media-slot, video.media-el, img.media-el {
       width: 100%;
       aspect-ratio: 16 / 10;
-      border: 1px dashed var(--border);
+      border: 1px solid var(--border);
       border-radius: 9px;
+      background: #000;
+      object-fit: cover;
+      display: block;
+    }
+    .media-slot {
+      border-style: dashed;
       background: var(--surface);
       display: flex;
       align-items: center;
@@ -139,6 +145,12 @@
       font-size: 13px;
       line-height: 1.45;
       padding: 12px;
+    }
+    .media-cap {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      text-align: center;
     }
     .title {
       font-weight: 700;
@@ -234,8 +246,10 @@
   <section>
     <h2>Publications</h2>
     <div class="pub">
-      <!-- TODO: Replace with real robot navigation GIF/MP4 thumbnail -->
-      <div class="media-slot">Real-Robot Demo GIF/MP4<br />(Serbot 2 + Jetson Orin NX)</div>
+      <div>
+        <video class="media-el" src="assets/demo_basket_ag28.mp4" autoplay loop muted playsinline controls></video>
+        <div class="media-cap">Serbot 2 + Jetson Orin NX (1.5× speed)</div>
+      </div>
       <div>
         <div class="title">EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots</div>
         <div class="meta"><strong>Min-Woo Lee</strong>, In-Yeop Choi · <em>Journal of The Korea Society of Computer and Information (JKSCI)</em>, Vol. 31, No. 11, pp. 151–165, Nov. 2026 (KCI)</div>
@@ -272,8 +286,10 @@
   <section>
     <h2>Ongoing Research &amp; Engineering</h2>
     <div class="proj">
-      <!-- TODO: Replace with failure-case / background-swap comparison video or GIF -->
-      <div class="media-slot">Failure &amp; Ablation Clip<br />(Background Swap / Terminal Stop)</div>
+      <div>
+        <video class="media-el" src="assets/demo_chair_compare.mp4" autoplay loop muted playsinline controls></video>
+        <div class="media-cap">Left: Baseline Fail (gnd=0%, 3.5×) · Right: Follow-up (51 cm)</div>
+      </div>
       <div>
         <div class="title">Failure Analysis of Small-Data VLAs: Background Sensitivity &amp; Terminal Control</div>
         <div class="meta">Undergraduate Follow-up · 2026</div>
@@ -287,7 +303,10 @@
     </div>
 
     <div class="proj">
-      <div class="media-slot">Hardware Setup Photo<br />(Serbot 2 + Jetson)</div>
+      <div>
+        <img class="media-el" src="assets/hardware_serbot2.jpg" alt="Serbot 2 + Jetson Orin NX" />
+        <div class="media-cap">Serbot 2 Mobile Platform</div>
+      </div>
       <div>
         <div class="title">Serbot 2 + Jetson Orin NX ROS2 Control Stack</div>
         <div class="meta">Hardware &amp; Embedded Systems · 2025 – 2026</div>
