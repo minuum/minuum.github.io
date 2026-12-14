@@ -125,6 +125,32 @@
       margin-bottom: 26px;
       align-items: start;
     }
+    .vgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .vcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .vcard video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+      object-fit: cover;
+    }
+    .vcard .vcap {
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .vcard .vcap strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .vcard .vcap span { color: var(--muted); font-size: 12.5px; }
     .media-slot, video.media-el, img.media-el {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -134,23 +160,8 @@
       object-fit: cover;
       display: block;
     }
-    .media-slot {
-      border-style: dashed;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-      padding: 12px;
-    }
-    .media-cap {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-      text-align: center;
+    @media (max-width: 680px) {
+      .vgrid { grid-template-columns: 1fr; }
     }
     .title {
       font-weight: 700;
@@ -244,38 +255,62 @@
   </header>
 
   <section>
+    <h2>Real-Robot Demonstrations (Serbot 2 + Jetson Orin NX)</h2>
+    <div class="vgrid">
+      <div class="vcard">
+        <video src="assets/demo_basket_eg1.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Basket Goal · EdgeGround-VLA (JKSCI 2026)</strong>
+          <span>On-device OWLv2 + Kosmos-2 · FPE 37 cm (2.5× speed)</span>
+        </div>
+      </div>
+      <div class="vcard">
+        <video src="assets/demo_basket_ag28.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Basket Goal · Follow-up Policy</strong>
+          <span>Florence-2 + Flow-Matching · FPE 16 cm (1.5× speed)</span>
+        </div>
+      </div>
+      <div class="vcard">
+        <video src="assets/demo_chair_fail.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Unseen Chair · EGVLA-1 Failure</strong>
+          <span>Grounding miss (gnd = 0%) · baseline failure case (3.5× speed)</span>
+        </div>
+      </div>
+      <div class="vcard">
+        <video src="assets/demo_chair_ok.mp4" autoplay loop muted playsinline></video>
+        <div class="vcap">
+          <strong>Unseen Chair · Follow-up Zero-Shot</strong>
+          <span>Grounding recovered · FPE 51 cm (1.2× speed)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>Publications</h2>
     <div class="pub">
-      <div>
-        <video class="media-el" src="assets/demo_basket_ag28.mp4" autoplay loop muted playsinline controls></video>
-        <div class="media-cap">Serbot 2 + Jetson Orin NX (1.5× speed)</div>
-      </div>
+      <img class="media-el" src="assets/hardware_serbot2.jpg" alt="EdgeGround-VLA on Serbot 2" />
       <div>
         <div class="title">EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots</div>
-        <div class="meta"><strong>Min-Woo Lee</strong>, In-Yeop Choi · <em>Journal of The Korea Society of Computer and Information (JKSCI)</em>, Vol. 31, No. 11, pp. 151–165, Nov. 2026 (KCI)</div>
+        <div class="meta"><strong>Min-Woo Lee</strong>, In-Yeop Choi · <em>JKSCI</em>, Vol. 31, No. 11, pp. 151–165, Nov. 2026 (KCI)</div>
         <p class="desc">
-          Fused frozen OWLv2 and Kosmos-2 grounding encoders with a 0.866M-parameter 3-DoF action head (1.128M trained / 459M total)
-          for fully on-device mobile robot navigation on Jetson Orin NX (fp32, 10 Hz ROS2 ZOH). Achieved 95.0% goal-reaching
-          success across 100 seen-start trials and 92.0% across 300 real-robot trials.
+          1.128M trained / 459M total parameters, fully on-device on Jetson Orin NX (10 Hz ROS2 ZOH). 95.0% seen-start (100 trials) and 92.0% across 300 real-robot trials.
         </p>
         <div class="pill-links">
           <a href="https://minuum.github.io/EdgeGroundVLA/">Project Page</a>
           <a href="https://doi.org/10.9708/jksci.2026.31.11.151">DOI</a>
           <a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003405866">KCI Paper</a>
-          <!-- TODO: Add GitHub repo link if public -->
           <a href="https://github.com/minuum">Code</a>
         </div>
       </div>
     </div>
 
-    <div class="pub">
-      <div class="media-slot">Paper Figure<br />(optional)</div>
+    <div class="pub" style="grid-template-columns: 1fr;">
       <div>
         <div class="title">Designing Conversational AI Services Using RAG-Based Loneliness Analysis for Koreans</div>
         <div class="meta">Seungwoo Woo, <strong>Minwoo Lee</strong>, Seongmin Bae, Chaebean Song, Jihoon Seo · <em>JCCT</em>, Vol. 10, No. 6, Nov. 2024 · IPACT 2024 Outstanding Paper Award</div>
-        <p class="desc">
-          Built a Korean conversational AI service using GPT-4o and RAG with KGLS loneliness assessment, evaluated with 10 elderly participants.
-        </p>
         <div class="pill-links">
           <a href="https://doi.org/10.17703/JCCT.2024.10.6.625">DOI</a>
         </div>
@@ -285,37 +320,10 @@
 
   <section>
     <h2>Ongoing Research &amp; Engineering</h2>
-    <div class="proj">
-      <div>
-        <video class="media-el" src="assets/demo_chair_compare.mp4" autoplay loop muted playsinline controls></video>
-        <div class="media-cap">Left: Baseline Fail (gnd=0%, 3.5×) · Right: Follow-up (51 cm)</div>
-      </div>
-      <div>
-        <div class="title">Failure Analysis of Small-Data VLAs: Background Sensitivity &amp; Terminal Control</div>
-        <div class="meta">Undergraduate Follow-up · 2026</div>
-        <p class="desc">
-          While testing a Florence-2 + Flow-Matching follow-up on physical hardware and small LIBERO / Habitat pilots,
-          I observed two recurring failure modes: actions flipping when only non-target background pixels change,
-          and stopping-distance overshoot near the goal due to 2D bounding-box scale bias and inference latency.
-          Currently studying reinforcement learning (UC Berkeley CS285) and 3D spatial representations to address these bottlenecks.
-        </p>
-      </div>
-    </div>
-
-    <div class="proj">
-      <div>
-        <img class="media-el" src="assets/hardware_serbot2.jpg" alt="Serbot 2 + Jetson Orin NX" />
-        <div class="media-cap">Serbot 2 Mobile Platform</div>
-      </div>
-      <div>
-        <div class="title">Serbot 2 + Jetson Orin NX ROS2 Control Stack</div>
-        <div class="meta">Hardware &amp; Embedded Systems · 2025 – 2026</div>
-        <p class="desc">
-          Configured Ubuntu/ROS2 driver nodes on a 3-axis omnidirectional mobile robot (Serbot 2) and built a 10 Hz
-          zero-order hold control loop to maintain smooth locomotion under on-board VLM inference latency.
-        </p>
-      </div>
-    </div>
+    <ul class="clean">
+      <li><strong>Small-Data VLA Failure Analysis (2026):</strong> Diagnosing background sensitivity and goal-proximity stopping overshoot on physical hardware and LIBERO / Habitat pilots; studying RL (CS285) and 3D spatial bottlenecks.</li>
+      <li><strong>Serbot 2 + Jetson Orin NX Stack (2025–2026):</strong> Ubuntu/ROS2 driver integration and 10 Hz ZOH control loop on a 3-axis omnidirectional mobile robot.</li>
+    </ul>
   </section>
 
   <section>
