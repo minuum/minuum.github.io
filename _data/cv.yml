@@ -1,0 +1,68 @@
+cv:
+  name: Minwoo Lee
+  label: Undergraduate Researcher in AI & Robotics
+  email: minwool0357@gmail.com
+  location: Yongin, South Korea
+  image: ""
+  summary: Undergraduate researcher working on Vision-Language-Action (VLA) models, embedded mobile robot navigation (Jetson Orin NX + ROS2), and sim-to-real failure diagnosis.
+
+  social_networks:
+    - network: GitHub
+      username: minuum
+
+  sections:
+    Education:
+      - institution: Kangnam University
+        location: Yongin, South Korea
+        area: Artificial Intelligence
+        studyType: B.S. (Expected Feb. 2027)
+        start_date: 2022-03
+        end_date: 2027-02
+        score: "4.27 / 4.5"
+        highlights:
+          - "Core Coursework: AI Mathematics (A+), Engineering Mathematics (A), Applied Statistics (A), Reinforcement Learning (A+), Deep Learning I (A+), AI Algorithm (A+), Natural Language Processing I (A+), Operating Systems (A+), AIoT Software (A+)."
+          - "Self-Study: UC Berkeley CS285 Deep Reinforcement Learning (started Oct. 2026)."
+
+    Research Experience:
+      - company: Kangnam University — Undergraduate Research
+        position: First Author & Lead Developer (EdgeGround-VLA / Follow-up VLA)
+        location: Yongin, South Korea
+        start_date: 2025-03
+        end_date: present
+        summary: Built and deployed lightweight grounding-to-action navigation models on Serbot 2 + Jetson Orin NX (10 Hz ROS2 ZOH).
+        highlights:
+          - "Stage 1 (EdgeGround-VLA, JKSCI 2026): Fused frozen OWLv2 and Kosmos-2 grounding encoders into a 3-DoF action head (1.128M / 459M params); achieved 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials."
+          - "Stage 2 (EGVLA-2 AG28): Replaced dual encoders with Florence-2 (beam1_fp16) + PiZero Flow-Matching (C_pi0_adaln) + MOD-DR-Safe; reduced basket FPE to 16–18 cm and enabled zero-shot unseen chair navigation (FPE 51–55 cm)."
+          - "Stage 3 (EGVLA-3 Soft-Loc E2E): Trained Florence-2 Decoder LoRA with differentiable <loc_0~999> Softmax spatial expectation + Flow-Matching (softloc_fp16); achieved zero-shot chair FPE 63–64 cm without discrete string parsing."
+
+    Publications:
+      - title: "EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots"
+        authors:
+          - Min-Woo Lee
+          - In-Yeop Choi
+        journal: "Journal of The Korea Society of Computer and Information (JKSCI), Vol. 31, No. 11, pp. 151–165"
+        date: 2026-11
+        doi: 10.9708/jksci.2026.31.11.151
+
+      - title: "Designing Conversational AI Services Using RAG-Based Loneliness Analysis for Koreans"
+        authors:
+          - Seungwoo Woo
+          - Minwoo Lee
+          - Seongmin Bae
+          - Chaebean Song
+          - Jihoon Seo
+        journal: "The Journal of the Convergence on Culture Technology (JCCT), Vol. 10, No. 6"
+        date: 2024-11
+        doi: 10.17703/JCCT.2024.10.6.625
+
+    Honors & Awards:
+      - name: "2026-1 Kangnam University Capstone Design Competition — Silver Prize"
+        date: 2026
+      - name: "IPACT 2024 Outstanding Paper Award"
+        date: 2024
+
+    Technical Skills:
+      - label: Robotics & Embedded
+        details: ROS2, Jetson Orin NX, Serbot 2 (3-axis omnidirectional), Ubuntu Linux
+      - label: Deep Learning & VLA
+        details: PyTorch, HuggingFace Transformers, Florence-2, OWLv2, Kosmos-2, Flow-Matching

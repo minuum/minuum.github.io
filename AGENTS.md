@@ -1,75 +1,91 @@
-# Portfolio — Minwoo Lee (이민우)
+# Agent Guidelines for al-folio (v1.x)
 
-## Who
+**This file is the authoritative entry point for coding agents working in this repo.** Read it before making any change. It is intentionally short and tool-neutral; it links to the one place each longer-form fact lives.
 
-Kangnam University, AI Major, 4th year (GPA 4.27/4.5).  
-Applying to Korean grad school robotics/AI labs for **Spring 2027 admission** (contact phase: June–October 2026).
+`al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).
 
-Research focus: **Vision-Language-Action (VLA) models**, mobile robot navigation, sim-to-real transfer, embodied AI.  
-Key project: **MoNaVLA** — adapting 7DOF manipulator policy (RoboVLMs) to 2DOF mobile robot, 96.6% closed-loop success in simulation, real robot on Jetson Orin + ROS2.  
-Publication: KCI journal (2nd author), IPACT 2024 Outstanding Paper, 2026-1 Kangnam University Capstone Design Competition Silver Prize.
+## Route your change
 
-## Files in this directory
+Find your change on the left; edit only what is on the right.
 
-| File | Contents |
-|------|----------|
-| `CV_MinwooLee.md` | Full English CV |
-| `CoverLetter_MinwooLee_*.md` | Lab-specific cover letters (RLLAB, ISR, VAIL, AIRobotics) |
-| `cold_email_draft_kor.md` | Cold email templates (KR) for all priority labs |
-| `대학원 컨택 종합 마스터 문서 (2026년 6월 9일 기준).md` | Master contact strategy |
-| `action_plan_june_2026.md` | Day-by-day action plan (June 2026 contact phase) |
-| `*_Lab_Analysis.md` | Deep-dive lab analysis per university |
-| `research_summary_template.md` | One-page research summary for applications |
+| Your change                                                                                                              | Goes in                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Dependency pin, plugin activation, feature flag                                                                          | this repo: `Gemfile` **and** `_config.yml` (both — see below)                                                 |
+| Example/demo content, bibliography, data files                                                                           | this repo: `_pages`, `_posts`, `_projects`, `_news`, `_teachings`, `_books`, `_data`                          |
+| Documentation                                                                                                            | this repo: `docs/` (long-form) or this file (agent rules)                                                     |
+| Cross-plugin integration test, visual parity test                                                                        | this repo: `test/integration_*.sh`, `test/visual/`                                                            |
+| Plugin catalog metadata                                                                                                  | this repo: `_data/featured_plugins.yml`                                                                       |
+| A layout, include, or Sass partial                                                                                       | the owning gem — start with `al_folio_core`                                                                   |
+| A Liquid tag or filter, or what a tag renders                                                                            | the gem that registers it — see the [delegation table](docs/ARCHITECTURE.md#wrapper-to-tag-to-gem-delegation) |
+| Feature behavior (search, math, charts, comments, cookies, icons, CV, distill, analytics, images, newsletter, citations) | that feature's gem — see [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md)                                           |
+| Component/unit test for gem-owned behavior                                                                               | the owning gem, not here                                                                                      |
+| A feature with no existing owner                                                                                         | open a plugin proposal issue first, then a standalone plugin repo                                             |
 
-## Target labs (14명, ranked by fit)
+[`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) is the authoritative area-to-gem table. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains how the pieces connect.
 
-Detailed profiles are in `/Users/minu/dev/scholar-lab-radar/applicant_report.md`.  
-Raw data per lab: `/Users/minu/dev/scholar-lab-radar/labs/<slug>/`.
+## Stop sign
 
-| Priority | 교수 | 소속 | Fit | 슬러그 |
-|----------|------|------|-----|--------|
-| S | 오성회 (Songhwai Oh) | 서울대 RLLAB | 0.705 | songhwai-oh |
-| S | Joseph J. Lim | KAIST CLVR | 0.578 | joseph-j-lim |
-| S | 이영운 (Youngwoon Lee) | 연세대 RLLAB | 0.500 | youngwoon-lee |
-| A | 유현우 (Hyeonwoo Yu) | 성균관 LAIR | 0.891 | hyunwoo-yoo |
-| A | 정우진 (Woojin Chung) | 고려대 ISR | 0.861 | woojin-chung |
-| A | 박대형 (Daehyung Park) | KAIST RIRO | 0.762 | daehyung-park |
-| A | 이정범 (Jungbeom Lee) | 고려대 VAIL | 0.750 | jungbeom-lee |
-| A | 김현진 (H. Jin Kim) | 서울대 LARR | 0.736 | h-jin-kim |
-| A | 문형필 (Hyungpil Moon) | 성균관 RISE | 0.483 | hyungpil-moon |
-| A | 김규남 (Kyunam Kim) | 성균관 AMRL | 0.286 | kyunnam-kim |
-| B | 송재복 (Jae-Bok Song) | 고려대 IRL | 0.649 | jaebok-song |
-| B | 이윤상 (Yoonsang Lee) | 한양 CGR | 0.630 | yunsang-lee |
-| B | 김기훈 (Keehoon Kim) | POSTECH MARCH | 0.280 | keehoon-kim |
-| — | 남창주 | 서강대 | — | OpenAlex 미등록 |
+**If your change would create any of these paths in this repo, it belongs in a gem instead:**
 
-## scholar-lab-radar 활용
+```
+_layouts/   _includes/   _sass/   _scripts/   assets/tailwind/   tailwind.config.js   assets/webfonts/
+```
 
-스킬이 `~/.claude/skills/scholar-lab-radar`에 전역 설치되어 있습니다.  
-타겟 리스트: `/Users/minu/dev/scholar-lab-radar/skills/scholar-lab-radar/targets.toml`
+`npm run lint:style-contract` fails CI when any of them exists here, and it also rejects `build:css` / `build:tailwind` npm scripts. Do not add a starter-local Tailwind or CSS build pipeline.
+
+This restriction applies to **this repo only**. A user's own site created from this template _may_ legally shadow gem-owned files — see [local overrides: your site vs. this repo](docs/ARCHITECTURE.md#local-overrides-your-site-vs-this-repo).
+
+## Three failures that produce no error message
+
+Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#failure-modes-that-produce-no-error-message) for the full explanation. The short version:
+
+1. **Features fail silently.** A feature renders only when its gem is loaded _and_ its flag is on _and_ the page opts in. Otherwise the Liquid tag emits an empty string — no warning, no error.
+2. **`Gemfile` and `_config.yml` are two lists that must agree.** A plugin in only one of them is inert. Adding or removing a plugin means editing both. Repo dirs use hyphens (`al-folio-core`); gem/plugin ids use underscores (`al_folio_core`).
+3. **This repo's effective baseurl is `/al-folio`.** `_config.yml` already sets it, so a plain `bundle exec jekyll build` is correct — that is what `deploy.yml`, `broken-links-site.yml` and `axe.yml` run. Passing `--baseurl /al-folio` is redundant but harmless; blanking the baseurl out is what renders the site unstyled with broken links. Dev server is at `http://localhost:4000/al-folio/`.
+
+## Validated local command set
+
+Run from the repo root, in this order:
 
 ```bash
-# 새 교수 추가 후 전체 재실행
-cd /Users/minu/dev/scholar-lab-radar
-python3 skills/scholar-lab-radar/scripts/applicant.py \
-  --targets skills/scholar-lab-radar/targets.toml \
-  --mailto 202204249@kangnam.ac.kr \
-  --years 5 --out ./labs
-
-# 특정 교수 1명만 빠르게 프로파일
-# → Claude Code에서: "이 교수 랩 프로파일 해줘: <이름>"
+bundle install
+npm ci
+npm run lint:prettier
+npm run lint:style-contract
+bundle exec jekyll build --baseurl /al-folio
+bash test/integration_comments.sh
+bash test/integration_plugin_toggles.sh
+bash test/integration_distill.sh
+bash test/integration_bootstrap_compat.sh
+bash test/integration_upgrade_cli.sh
+bash test/integration_css_minify.sh
+bash test/integration_new_plugins.sh
+npx playwright install chromium webkit
+npm run test:visual
+bundle exec al-folio upgrade audit
+bundle exec al-folio upgrade overrides audit
+bundle exec al-folio upgrade report
+docker compose up -d
+curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
+docker compose logs --tail=80
+docker compose down
 ```
 
-각 랩 그래프 뷰어 (브라우저에서 열기):
-```
-open /Users/minu/dev/scholar-lab-radar/labs/youngwoon-lee/graph.html
-```
+All seven `test/integration_*.sh` scripts are gated by `unit-tests.yml`; run the ones your change touches. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
 
-## 지원 타임라인
+## Before you open a PR
 
-| 시기 | 할 일 |
-|------|-------|
-| 2026-06 (지금) | S/A 티어 교수 컨택, TOEIC/TEPS 등록 |
-| 2026-07–08 | 인턴십, CS285 자기학습, 논문 추가 준비 |
-| 2026-09 | 자기소개서 작성 |
-| 2026-10 | Spring 2027 원서 제출 |
+- Keep starter work here; route runtime behavior to the owning plugin repo.
+- Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). `npx prettier . --write` fixes formatting.
+- Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
+- If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
+
+## Further reading
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how the starter and gems fit together, silent failure modes, the v1 config contract, local overrides.
+- [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) — authoritative area-to-gem ownership table and PR triage playbook.
+- [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — contributor workflow and agent tooling.
+- [`docs/README.md`](docs/README.md) — index of all user and maintainer guides.
+- `.agents/skills/al-folio-bootstrap/SKILL.md` — new-site setup workflow.
+- `.agents/skills/al-folio-v1-migration/SKILL.md` — customized-fork migration and override drift auditing.
+- `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.
