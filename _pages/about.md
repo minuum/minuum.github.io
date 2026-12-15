@@ -94,8 +94,8 @@ I am an undergraduate researcher working on **Vision-Language-Action (VLA)** mod
   }
 </style>
 
-### Stage 1 · EdgeGround-VLA (JKSCI 2026)
-Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF action head (`1.128M / 459M` params, `10 Hz` ROS2 ZOH).
+### Stage 1 · EGVLA-1 (EdgeGround-VLA, JKSCI 2026)
+Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF discrete MLP action head (`1.128M / 459M` params, `10 Hz` ROS2 ZOH).
 
 <div class="af-vgrid">
   <div class="af-vcard">
@@ -138,21 +138,21 @@ Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF a
   </div>
 </div>
 
-### Stage 2 · EGVLA-2 AG28 (Modular Florence-2 + Flow-Matching)
-Single Florence-2 grounder (`beam1_fp16`) + PiZero Flow-Matching (`C_pi0_adaln`) + MOD-DR-Safe deceleration (`stop_area ≥ 0.28`) — basket FPE `16–18 cm`, zero-shot unseen chair FPE `51–55 cm`.
+### Stage 2 · EGVLA-2 (Modular Flow-Matching)
+Single Florence-2 grounder + Flow-Matching action head (`AdaLN-Zero`) with bounding-box area-based goal deceleration — basket FPE `16–18 cm`, zero-shot unseen chair FPE `51–55 cm`.
 
 <div class="af-vgrid">
   <div class="af-vcard">
     <video src="/assets/video/demo_basket_ag28.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
-      <strong>Stage 2 · EGVLA-2 AG28 (Basket, Overhead)</strong>
-      <span>Florence-2 + Flow-Matching (C_pi0_adaln) · reduces stopping error to FPE 16 cm · 2.0× playback</span>
+      <strong>Stage 2 · EGVLA-2 (Basket, Overhead)</strong>
+      <span>Florence-2 + Flow-Matching (AdaLN-Zero) · reduces stopping error to FPE 16 cm · 2.0× playback</span>
     </div>
   </div>
   <div class="af-vcard">
     <video src="/assets/video/demo_basket_ag28_side.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
-      <strong>Stage 2 · EGVLA-2 AG28 (Basket, Side)</strong>
+      <strong>Stage 2 · EGVLA-2 (Basket, Side)</strong>
       <span>90° side view · tighter stopping gap near goal (FPE 18 cm) · 2.0× playback</span>
     </div>
   </div>
@@ -160,7 +160,7 @@ Single Florence-2 grounder (`beam1_fp16`) + PiZero Flow-Matching (`C_pi0_adaln`)
     <video src="/assets/video/robot_eg2_ag28_basket_front_hud.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
       <strong>Stage 2 · Onboard HUD (Basket)</strong>
-      <span>Florence-2 grounder + MOD-DR-Safe deceleration (stop_area &ge; 0.28) · FPE 16–18 cm · 2.0× playback</span>
+      <span>Florence-2 grounder + bounding-box area-based goal deceleration · FPE 16–18 cm · 2.0× playback</span>
     </div>
   </div>
   <div class="af-vcard">
@@ -186,28 +186,28 @@ Single Florence-2 grounder (`beam1_fp16`) + PiZero Flow-Matching (`C_pi0_adaln`)
   </div>
 </div>
 
-### Stage 3 · EGVLA-3 Soft-Loc E2E (Differentiable Spatial Bottleneck)
-End-to-end Florence-2 Decoder LoRA with differentiable `<loc_0~999>` Softmax spatial expectation and Flow-Matching (`softloc_fp16`).
+### Stage 3 · EGVLA-3 (End-to-End Soft-Loc)
+LoRA-tuned Florence-2 + differentiable soft-argmax over location-token probabilities (`Soft-Loc`) + Flow-Matching action head — unseen chair FPE `63–64 cm`, basket FPE `26–29 cm`.
 
 <div class="af-vgrid">
   <div class="af-vcard">
     <video src="/assets/video/demo_chair_e2e_side.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
-      <strong>Stage 3 · EGVLA-3 Soft-Loc E2E (Unseen Chair, Side)</strong>
-      <span>Florence-2 Decoder LoRA + differentiable Soft-Loc (&lt;loc&gt;) + Flow-Matching · FPE 63 cm · 2.0× playback</span>
+      <strong>Stage 3 · EGVLA-3 Soft-Loc (Unseen Chair, Side)</strong>
+      <span>LoRA-tuned Florence-2 + soft-argmax (Soft-Loc) + Flow-Matching · FPE 63 cm · 2.0× playback</span>
     </div>
   </div>
   <div class="af-vcard">
     <video src="/assets/video/robot_e2e_chair_side_hud.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
-      <strong>Stage 3 · Onboard HUD (Soft-Loc E2E)</strong>
-      <span>Differentiable &lt;loc_0~999&gt; Softmax spatial expectation + Flow-Matching · FPE 63 cm · 2.0× playback</span>
+      <strong>Stage 3 · Onboard HUD (Soft-Loc)</strong>
+      <span>Differentiable soft-argmax over location-token probabilities + Flow-Matching · FPE 63 cm · 2.0× playback</span>
     </div>
   </div>
   <div class="af-vcard af-vnote">
     <span class="af-vtag">Stage 3 · Model Notes</span>
-    <h4>EGVLA-3 Soft-Loc E2E (<code>EG3_11</code>)</h4>
-    <p>Replaces discrete bounding-box string parsing with differentiable Soft-Loc spatial expectation trained end-to-end with Flow-Matching.</p>
+    <h4>EGVLA-3 (End-to-End Soft-Loc)</h4>
+    <p>Replaces discrete bounding-box string parsing with differentiable soft-argmax over location-token probabilities trained end-to-end with a Flow-Matching action head.</p>
     <ul>
       <li><strong>Zero-Shot Chair:</strong> FPE 63 cm (side) / 64 cm (front).</li>
       <li><strong>Seen Basket:</strong> FPE 26–29 cm without separate string-parsing bottlenecks.</li>

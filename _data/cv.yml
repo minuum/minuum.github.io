@@ -41,9 +41,9 @@ cv:
         end_date: present
         summary: Built and deployed lightweight grounding-to-action navigation models on Serbot 2 + Jetson Orin NX (10 Hz ROS2 ZOH).
         highlights:
-          - "Stage 1 (EdgeGround-VLA, JKSCI 2026): Fused frozen OWLv2 and Kosmos-2 grounding encoders into a 3-DoF action head (1.128M / 459M params); achieved 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials."
-          - "Stage 2 (EGVLA-2 AG28): Replaced dual encoders with Florence-2 (beam1_fp16) + PiZero Flow-Matching (C_pi0_adaln) + MOD-DR-Safe; reduced basket FPE to 16–18 cm and enabled zero-shot unseen chair navigation (FPE 51–55 cm)."
-          - "Stage 3 (EGVLA-3 Soft-Loc E2E): Trained Florence-2 Decoder LoRA with differentiable <loc_0~999> Softmax spatial expectation + Flow-Matching (softloc_fp16); achieved zero-shot chair FPE 63–64 cm without discrete string parsing."
+          - "Stage 1 (EGVLA-1 / EdgeGround-VLA, JKSCI 2026): Dual frozen grounding encoders (OWLv2 + Kosmos-2) with a lightweight 3-DoF discrete MLP action head (1.128M / 459M params, 10 Hz ROS2 ZOH); achieved 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials."
+          - "Stage 2 (EGVLA-2 Modular Flow-Matching): Single Florence-2 grounder + Flow-Matching action head (AdaLN-Zero) with bounding-box area-based goal deceleration; reduced basket FPE to 16–18 cm and enabled zero-shot unseen chair navigation (FPE 51–55 cm)."
+          - "Stage 3 (EGVLA-3 End-to-End Soft-Loc): LoRA-tuned Florence-2 + differentiable soft-argmax over location-token probabilities (Soft-Loc) + Flow-Matching action head; achieved unseen chair FPE 63–64 cm and basket FPE 26–29 cm without discrete string parsing."
 
     Publications:
       - title: "EdgeGround-VLA: A Lightweight Model Fusing Heterogeneous Grounding Encoders for Goal-Directed Navigation in Wheeled Robots"
