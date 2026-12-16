@@ -27,11 +27,11 @@ latest_posts:
   limit: 3
 ---
 
-I am an undergraduate researcher working on **Vision-Language-Action (VLA)** models and real-world mobile robot control. My work focuses on deploying lightweight grounding-to-action policies on embedded hardware (**Jetson Orin NX + ROS2**) and diagnosing why policies that look accurate offline fail during closed-loop execution—such as background sensitivity, prompt-grounding bottlenecks, and stopping-timing errors near the goal.
+My research focuses on **Vision-Language-Action (VLA)** models and real-world mobile robot navigation. Specifically, I deploy lightweight grounding-to-action policies on embedded hardware (**Jetson Orin NX + ROS 2**) and diagnose closed-loop failure modes—such as background sensitivity, prompt-grounding bottlenecks, and imprecise stopping near the goal—that do not surface in offline evaluation.
 
-- **Hardware Platform:** Serbot 2 (3-axis omnidirectional mobile robot) + Jetson Orin NX (10 Hz ROS2 ZOH control loop)
+- **Platform:** Serbot 2 (3-axis omnidirectional mobile robot) · Jetson Orin NX (10 Hz ROS 2 ZOH)
 - **Research Interests:** Vision-Language-Action (VLA) models, open-vocabulary grounding-to-action control, sim-to-real transfer, embedded robot learning
-- **Quick Links:** [CV (PDF)](/assets/pdf/CV_MinwooLee.pdf) · [EdgeGround-VLA Project](https://minuum.github.io/EdgeGroundVLA/) · [GitHub](https://github.com/minuum) · [Google Scholar](https://scholar.google.com/citations?user=vXjVaH4AAAAJ)
+- **Links:** [CV (PDF)](/assets/pdf/CV_MinwooLee.pdf) · [EdgeGround-VLA Project](https://minuum.github.io/EdgeGroundVLA/) · [GitHub](https://github.com/minuum) · [Google Scholar](https://scholar.google.com/citations?user=vXjVaH4AAAAJ)
 
 ---
 
@@ -95,7 +95,7 @@ I am an undergraduate researcher working on **Vision-Language-Action (VLA)** mod
 </style>
 
 ### Stage 1 · EGVLA-1 (EdgeGround-VLA, JKSCI 2026)
-Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF discrete MLP action head (`1.128M / 459M` params, `10 Hz` ROS2 ZOH).
+Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF discrete MLP action head (`1.128M / 459M` params, `10 Hz` ROS 2 ZOH).
 
 <div class="af-vgrid">
   <div class="af-vcard">
@@ -132,7 +132,7 @@ Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF d
     <p>Fuses frozen OWLv2 and Kosmos-2 grounding encoders into a lightweight 3-DoF action head running on-device on Jetson Orin NX.</p>
     <ul>
       <li><strong>Real-Robot Eval:</strong> 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials.</li>
-      <li><strong>Basket Demo (12/14):</strong> Reaches the gray basket at FPE 37 cm (overhead) / 41 cm (side).</li>
+      <li><strong>Basket Demo (Dec. 14):</strong> Reaches the gray basket at FPE 37 cm (overhead) / 41 cm (side).</li>
       <li><strong>Key Bottleneck:</strong> Fixed <code>&quot;gray basket&quot;</code> prompt cannot generalize zero-shot when the target is replaced by an unseen chair (<code>gnd = 0%</code>).</li>
     </ul>
   </div>
@@ -146,7 +146,7 @@ Single Florence-2 grounder + Flow-Matching action head (`AdaLN-Zero`) with bound
     <video src="/assets/video/demo_basket_ag28.mp4" autoplay loop muted playsinline></video>
     <div class="af-vcap">
       <strong>Stage 2 · EGVLA-2 (Basket, Overhead)</strong>
-      <span>Florence-2 + Flow-Matching (AdaLN-Zero) · reduces stopping error to FPE 16 cm · 2.0× playback</span>
+      <span>Florence-2 + Flow-Matching (AdaLN-Zero) · reduces basket FPE to 16 cm · 2.0× playback</span>
     </div>
   </div>
   <div class="af-vcard">
@@ -226,10 +226,10 @@ LoRA-tuned Florence-2 + differentiable soft-argmax over location-token probabili
   <div>
     <h4 style="margin:0 0 6px;font-weight:700;">Cross-Modal π0.5 Robot Policy for Book Shelving</h4>
     <p style="font-size:0.86rem;color:var(--global-text-color-light);margin:0 0 8px;">
-      <strong>Team LI-BOT</strong> (Led by Yu-Bin Ha · Advisor: Prof. In-Yeop Choi) · 2026-2 Kangnam University Capstone Design Competition <strong>Grand Prize (대상)</strong>
+      <strong>Team LI-BOT</strong> (Led by Yu-Bin Ha · Advisor: Prof. In-Yeop Choi) · Fall 2026 Kangnam University Capstone Design Competition <strong>Grand Prize</strong>
     </p>
     <ul style="font-size:0.84rem;line-height:1.55;padding-left:18px;margin:0;">
-      <li><strong>My Role (Team Member, 25%):</strong> Participated in model architecture discussion, xArm6/Jetson AGX Orin connection, and ROS 2 node synchronization.</li>
+      <li><strong>My Role (Team Member, 25%):</strong> Contributed to model architecture design, xArm6–Jetson AGX Orin integration, and ROS 2 node synchronization.</li>
       <li><strong>System Overview:</strong> Combines an HTTP/JSON scene-parsing server with a π0.5 Flow-Matching policy (<code>SigLIP LoRA + frozen PaliGemma</code>, 13.0M / ~3.3B params) on 6-DoF <code>xArm6</code>.</li>
     </ul>
   </div>
@@ -239,8 +239,8 @@ LoRA-tuned Florence-2 + differentiable soft-argmax over location-token probabili
 
 ## Ongoing Research & Engineering
 
-- **Small-Data VLA Failure Analysis (2026):** Diagnosing background sensitivity and goal-proximity stopping overshoot on physical hardware and LIBERO / Habitat pilots; studying RL (CS285) and 3D spatial bottlenecks.
-- **Serbot 2 + Jetson Orin NX Stack (2025–2026):** Ubuntu/ROS2 driver integration and 10 Hz ZOH control loop on a 3-axis omnidirectional mobile robot.
+- **Small-Data VLA Failure Analysis (2026):** Diagnosing background sensitivity and goal-proximity stopping overshoot on physical hardware and LIBERO / Habitat pilots, while studying deep RL (CS285) and 3D spatial bottlenecks.
+- **Serbot 2 + Jetson Orin NX Stack (2025–2026):** Ubuntu and ROS 2 driver integration with a 10 Hz ZOH control loop on a 3-axis omnidirectional mobile robot.
 
 ## Education & Coursework
 
