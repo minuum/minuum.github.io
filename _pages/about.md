@@ -131,7 +131,7 @@ Dual frozen grounding encoders (`OWLv2` + `Kosmos-2`) with a lightweight 3-DoF d
     <h4>EdgeGround-VLA (JKSCI 2026)</h4>
     <p>Fuses frozen OWLv2 and Kosmos-2 grounding encoders into a lightweight 3-DoF action head running on-device on Jetson Orin NX.</p>
     <ul>
-      <li><strong>JKSCI Benchmark:</strong> 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials.</li>
+      <li><strong>Real-Robot Eval:</strong> 95.0% (95/100) seen-start and 92.0% (276/300) across 300 real-robot trials.</li>
       <li><strong>Basket Demo (12/14):</strong> Reaches the gray basket at FPE 37 cm (overhead) / 41 cm (side).</li>
       <li><strong>Key Bottleneck:</strong> Fixed <code>&quot;gray basket&quot;</code> prompt cannot generalize zero-shot when the target is replaced by an unseen chair (<code>gnd = 0%</code>).</li>
     </ul>
